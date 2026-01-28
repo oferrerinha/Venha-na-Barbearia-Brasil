@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Barbearia Brasil</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* FUNDO AMARELO PADRÃO */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5a623;
+    color: #111;
+}
+
+/* ===== HOME ===== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.hero img {
+    max-width: 360px;
+    width: 90%;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.hero button {
+    padding: 18px 44px;
+    font-size: 21px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    background: #111;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* ===== AGENDAMENTO ===== */
+#agendamento {
+    display: none;
+    background: #fff; /* desktop */
+    min-height: 100vh;
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 20px 20px 0 0;
+
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* LOGO NO AGENDAMENTO */
+.agendamento-logo {
+    display: none;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.agendamento-logo img {
+    max-width: 260px;
+    width: 80%;
+}
+
+/* TÍTULOS */
+h2 {
+    text-align: center;
+    font-size: 28px;
+}
+
+/* OPÇÕES */
+.opcoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.opcao {
+    background: #f5a623;
+    padding: 14px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    min-width: 130px;
+    text-align: center;
+}
+
+.opcao.selected {
+    background: #25d366;
+    color: #fff;
+}
+
+.opcao.indisponivel {
+    background: #ddd;
+    color: #888;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* INPUT */
+input[type="date"] {
+    display: block;
+    margin: 12px auto;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.hidden {
+    display: none;
+}
+
+/* BOTÕES */
+.acoes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+button.final {
+    padding: 16px 28px;
+    font-size: 17px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    min-width: 220px;
+}
+
+button.concluir {
+    background: #111;
+    color: #fff;
+}
+
+button.voltar {
+    background: #ccc;
+    color: #111;
+}
+
+/* ===== RODAPÉ ===== */
+footer {
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    #agendamento {
+        background: #f5a623;   /* 🔥 fundo amarelo no mobile */
+        border-radius: 0;
+    }
+
+    .agendamento-logo {
+        display: block;        /* 🔥 mostra logo no topo */
+    }
+
+    .opcao {
+        background: #fff;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HOME ===== -->
+<div class="hero" id="home">
+    <img src="Logo BB Oficial.png" alt="Barbearia Brasil">
+    <h1>Barbearia Brasil</h1>
+    <p>
+        Na Barbearia Brasil, cada corte é feito com atenção aos detalhes,
+        respeito ao seu estilo e tradição no atendimento.
+    </p>
+    <button onclick="mostrarAgendamento()">AGENDAR</button>
+</div>
+
+<!-- ===== AGENDAMENTO ===== -->
+<section id="agendamento">
+
+    <!-- LOGO NO TOPO (MOBILE) -->
+    <div class="agendamento-logo">
+        <img src="Logo BB Oficial.png" alt="Barbearia Brasil">
+    </div>
+
+    <h2>Agende seu horário</h2>
+
+    <p style="text-align:center;"><strong>Selecione o dia</strong></p>
+    <input type="date" id="data" onchange="diaSelecionado()">
+
+    <div id="areaHorario" class="hidden">
+        <p style="text-align:center;"><strong>Selecione o horário</strong></p>
+        <div class="opcoes" id="horarios"></div>
+    </div>
+
+    <div class="acoes hidden" id="acoes">
+        <button class="final voltar" onclick="voltarHome()">Voltar</button>
+        <button class="final concluir" onclick="concluir()">Concluir agendamento</button>
+    </div>
+</section>
+
+<footer>
+📍 Rua Morretinhos, 480 – São Jorge, Portão – RS<br>
+📞 (51) 99555-7260<br><br>
+
+⏰ <strong>Seg a Sex</strong> – 9:00h às 11:00h e 14:30h às 19:00h<br>
+⏰ <strong>Sex e Sáb</strong> – 7:30h às 11:30h e 13:30h às 19:30h
+</footer>
+
+<script>
+let horarioSelecionado = "";
+let vagas = {};
+
+document.getElementById("data").min = new Date().toISOString().split("T")[0];
+
+function mostrarAgendamento() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("agendamento").style.display = "flex";
+}
+
+function voltarHome() {
+    document.getElementById("agendamento").style.display = "none";
+    document.getElementById("home").style.display = "flex";
+
+    document.getElementById("data").value = "";
+    document.getElementById("horarios").innerHTML = "";
+    document.getElementById("areaHorario").classList.add("hidden");
+    document.getElementById("acoes").classList.add("hidden");
+    horarioSelecionado = "";
+}
+
+function diaSelecionado() {
+    document.getElementById("areaHorario").classList.remove("hidden");
+    document.getElementById("acoes").classList.add("hidden");
+    gerarHorarios();
+}
+
+function gerarHorarios() {
+    const horariosDiv = document.getElementById("horarios");
+    horariosDiv.innerHTML = "";
+    horarioSelecionado = "";
+
+    const data = document.getElementById("data").value;
+    if (!data) return;
+    if (!vagas[data]) vagas[data] = {};
+
+    const diaSemana = new Date(data + "T00:00").getDay();
+    let periodos = [];
+
+    if (diaSemana >= 1 && diaSemana <= 4) {
+        periodos = [["09:00","11:20"],["14:30","19:00"]];
+    } else if (diaSemana === 5 || diaSemana === 6) {
+        periodos = [["07:30","11:30"],["13:30","19:30"]];
+    } else {
+        horariosDiv.innerHTML = "<p>Não abrimos aos domingos.</p>";
+        return;
+    }
+
+    periodos.forEach(p => gerarIntervalos(p[0], p[1], data));
+}
+
+function gerarIntervalos(inicio, fim, data) {
+    const horariosDiv = document.getElementById("horarios");
+    let [h, m] = inicio.split(":").map(Number);
+    const [hf, mf] = fim.split(":").map(Number);
+
+    while (h < hf || (h === hf && m <= mf)) {
+        const hora = `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+        if (!vagas[data][hora]) vagas[data][hora] = 2;
+
+        const div = document.createElement("div");
+        div.className = "opcao";
+
+        if (vagas[data][hora] <= 0) {
+            div.classList.add("indisponivel");
+            div.innerHTML = `${hora}<br><small>Indisponível</small>`;
+        } else {
+            div.innerHTML = `${hora}<br><small>Disponível</small>`;
+            div.onclick = () => selecionarHorario(div, hora);
+        }
+
+        horariosDiv.appendChild(div);
+
+        m += 20;
+        if (m >= 60) {
+            m = 0;
+            h++;
+        }
+    }
+}
+
+function selecionarHorario(el, h) {
+    document.querySelectorAll("#horarios .opcao").forEach(o => o.classList.remove("selected"));
+    el.classList.add("selected");
+    horarioSelecionado = h;
+    document.getElementById("acoes").classList.remove("hidden");
+}
+
+function concluir() {
+    const data = document.getElementById("data").value;
+    if (!data || !horarioSelecionado) {
+        alert("Selecione o dia e o horário.");
+        return;
+    }
+
+    vagas[data][horarioSelecionado]--;
+
+    const [ano, mes, dia] = data.split("-");
+    const dataFormatada = `${dia}/${mes}/${ano}`;
+
+    const msg =
+`Olá Gostaria de agendar um horário
+
+📅 Data: ${dataFormatada}
+⏰ Horário: ${horarioSelecionado}`;
+
+    window.open(
+        `https://wa.me/5551995557260?text=${encodeURIComponent(msg)}`,
+        "_blank"
+    );
+
+    gerarHorarios();
+}
+</script>
+
+</body>
+</html>
